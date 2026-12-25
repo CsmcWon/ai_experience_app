@@ -27,6 +27,17 @@ if st.session_state.first_visit == False:
     show_explanation()
 
 # スマホでも書きやすいキャンバスを設置
+# 書いた数字を消すためのキー管理
+if "canvas_key_id" not in st.session_state:
+    st.session_state.canvas_key_id = 0
+
+def clear_canvas():
+    st.session_state.canvas_key_id += 1
+    st.session_state.last_input = None
+    st.session_state.output = None
+
+st.button("書いた数字を消す", on_click=clear_canvas)
+
 canvas_result = st_canvas(
     fill_color="rgba(255, 165, 0, 0.3)",
     stroke_width=20,
@@ -36,7 +47,7 @@ canvas_result = st_canvas(
     width=280,
     drawing_mode="freedraw",
     return_image_data=True,
-    key="canvas",
+    key=f"canvas_{st.session_state.canvas_key_id}",
 )
 
 import numpy as np
@@ -366,5 +377,4 @@ with st.expander("📝 AIの仕組み解説"):
              <p style='margin-bottom: 8px; text-indent: 1em;'>ちなみに、この画像認証の技術は、現在の生成AIの画像認証の基盤にはなっているものの、2段階古い手法のようです。</p>
     </div>
     """, unsafe_allow_html=True)
-
 
